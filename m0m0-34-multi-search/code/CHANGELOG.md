@@ -5,15 +5,19 @@ This file lists the versions of **this extension** only. The upstream extensions
 - [search multiple texts](https://gitlab.com/mayonnaize_group/vscode_extensions/vscode-multi-search) (`mayonnaize.multiple-search`) v0.4.0
 - [Search](https://github.com/usernamehw/vscode-search) (`usernamehw.search`) v0.0.1
 
+## [0.1.1] - 2026-12-26
+
+The version is `0.1.1`, so an already installed copy can be updated. View names stay Multiple Highlighted Words and Multiple Keyword Line Match.
+
 ## [0.1.0] - 2026-12-26
 
 First release. A new extension that combines the multiple in-editor highlights of `mayonnaize.multiple-search` v0.4.0 with the "a line that contains all of these words" search of `usernamehw.search` v0.0.1. The behaviour was reimplemented; their compiled extensions are not included.
 
 ### Added
 
-- Search side bar view **Highlighted Words**. Type a term to highlight it, then save it. Each saved term has its own colour, case, whole-word and regex switches, match count, and previous / next. Clear removes every saved highlight. The seven saved colours are the same cycle as upstream multiple-search. The header is the short name, not a repeated container title.
+- Activity bar view **Multiple Highlighted Words**. Type a term to highlight it, then save it. Each saved term has its own colour, case, whole-word and regex switches, match count, and previous / next. Clear removes every saved highlight. The seven saved colours are the same cycle as upstream multiple-search. The built-in Search container cannot be targeted from an extension, so this view has its own activity-bar icon. The container title and the view name are the same, so the header is not repeated.
 - **EACH / ONE** on that side bar. **EACH** is the default: spaces split the input into separate highlights, so `工作杂事 prompt` is 「工作杂事」 in one colour and `prompt` in another. **ONE** keeps the whole input, spaces included, as a single keyword, which is what upstream did for every search.
-- Search side bar view **Keyword Lines**. Words separated by spaces. A line matches, the line is listed, and only the keywords are highlighted. Click a row, or use previous / next, to open that line. The header is the short name.
+- Activity bar view **Multiple Keyword Line Match**. Words separated by spaces. A line matches, the line is listed, and only the keywords are highlighted. Click a row, or use previous / next, to open that line. The container title and the view name are the same, so the header is not repeated.
 - **ALL / ANY** and **ORD / OFF** on the line match. **ALL** + **OFF** is the upstream line search: every word, any order. **ANY** matches a line that contains at least one keyword. **ORD** requires the keywords from left to right in the typed order, and does nothing while **ANY** is selected.
 - **WS / FILE** on both side bars. **WS** is the default and searches the workspace, skipping `node_modules`, `.git`, and binary files, with a limit of 2,500 files, 512 KB per file, 32 MB of text, and 5,000 matches. **FILE** searches the active editor only. Upstream multiple-search was file-only. Upstream `search.lineHasAllWords` was workspace-only, through Find in Files.
 - Case and whole word on the line match. Both default to off. Upstream had neither.
@@ -37,6 +41,6 @@ First release. A new extension that combines the multiple in-editor highlights o
 
 ### Changed (metadata)
 
-- The extension id is `m0m0.m0m0-34-multi-search` (`name` / `displayName` = `m0m0-34-multi-search`, `publisher` = `m0m0`). The version starts at `0.1.0`.
+- The extension id is `m0m0.m0m0-34-multi-search` (`name` / `displayName` = `m0m0-34-multi-search`, `publisher` = `m0m0`). The version is `0.1.1`.
 - `homepage`, `repository`, and `bugs` point at this repository.
 - License is MIT, the same license as both originals.

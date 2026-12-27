@@ -133,7 +133,7 @@ Side Bar hover buttons: **Open in New Window**, **Open with VS Code**, **Open wi
 ```bash
 npm install
 npm run vscode:prepublish     # production webpack build -> dist/extension.js
-npx @vscode/vsce package      # -> m0m0-33-project-manager-0.1.0.vsix
+npx @vscode/vsce package      # -> m0m0-33-project-manager-<version>.vsix
 ```
 
 `npm run compile` type-checks into `out/`; `npm test` runs the suite in a real VS Code instance, which is downloaded on first run.

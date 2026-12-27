@@ -7,7 +7,7 @@
 >
 > It is not a drop-in replacement for either of them. The changes are listed under [Key Modifications from the Originals](#key-modifications-from-the-originals). Both originals are MIT, and this extension is distributed under **MIT** (see [License](#license)).
 
-Two views in the Search side bar, for the workspace or the current file:
+Two activity-bar views, for the workspace or the current file:
 
 - **Multiple Highlighted Words** keeps several search terms highlighted at once, each in its own colour.
 - **Multiple Keyword Line Match** lists every line that matches a set of keywords, and highlights only those keywords.
@@ -22,7 +22,7 @@ The first side bar is the multiple-highlight search. Upstream calls it **Multipl
 
 **What changed.**
 
-1. **The view is named Highlighted Words, and it lives in the Search side bar.** Upstream's activity-bar title and view name were "Multiple Search", in its own activity-bar icon. This extension does not add an activity-bar icon. The view header is **Highlighted Words**. A longer name would be repeated after the view is dragged (`LONG NAME: LONG NAME`), because the editor prefixes a moved view with its original container title.
+1. **The view is named Multiple Highlighted Words.** Upstream's activity-bar title and view name were "Multiple Search". The editor does not let an extension register a view inside the built-in Search container (`search` and `workbench.view.search` are both rejected, and the views are dumped into Explorer). This view has its own activity-bar icon. The container title and the view name are the same string, so the header is shown once.
 
 2. **It can search the whole workspace.** A **WS / FILE** button picks the scope. **WS** is the default. Upstream only ever searched the active editor. Workspace search skips `node_modules`, `.git`, and binary files, and it stops after a safety limit (2,500 files, 512 KB per file, 32 MB of text, 5,000 matches). A note appears when the search was cut short. **FILE** is the upstream behaviour: the active editor only.
 
@@ -49,7 +49,7 @@ The line command's pattern is a chain of lookaheads from `^` to `$`, so Find in 
 
 **What changed.**
 
-1. **It is a view in the Search side bar, not a Find in Files command.** The view header is **Keyword Lines**. Results are listed there. Clicking a row, or the previous / next buttons, opens the file and selects the first keyword on that line. In workspace scope the row shows the relative path.
+1. **It is its own activity-bar view, not a Find in Files command.** The view header is **Multiple Keyword Line Match**. Results are listed there. Clicking a row, or the previous / next buttons, opens the file and selects the first keyword on that line. In workspace scope the row shows the relative path.
 
 2. **Only the keywords are highlighted.** Not the whole line. The same words are marked in the result list.
 
@@ -67,9 +67,9 @@ The line command's pattern is a chain of lookaheads from `^` to `$`, so Find in 
 
 - `name` / `displayName`: `m0m0-34-multi-search`
 - `publisher`: `m0m0`
-- `version`: `0.1.0`. This extension's versions are not the upstream `0.4.0` or `0.0.1`.
+- `version`: `0.1.1`. This extension's versions are not the upstream `0.4.0` or `0.0.1`.
 - `homepage`, `repository`, and `bugs` point at this repository.
-- View ids and command ids are new (`m0m0-34.highlight`, `m0m0-34.lineMatch`). They do not collide with `MultipleSearch.search` or `search.lineHasAllWords`. Both views are contributed to the built-in Search side bar.
+- View ids, command ids, and the activity-bar containers are new (`m0m0-34.highlight`, `m0m0-34.lineMatch`). They do not collide with `MultipleSearch.search` or `search.lineHasAllWords`. The built-in Search side bar is not an extension view container, so these views are not registered there.
 - `Ctrl+Alt+F` is the same key upstream multiple-search uses. If that extension is still installed, the two bindings conflict. `Ctrl+Alt+Shift+F` focuses Multiple Keyword Line Match.
 
 The implementation is new TypeScript. It follows the behaviour of the two originals; it does not ship their compiled `extension.js`.
@@ -98,7 +98,7 @@ npm test                       # typecheck, then the unit tests
 npm run package                # production compile, then the vsix
 ```
 
-`npm run package` writes `m0m0-34-multi-search-0.1.0.vsix` in the parent directory. Install it from the Extensions view with **Install from VSIX...**, or publish that file to the Marketplace.
+`npm run package` writes `m0m0-34-multi-search-0.1.1.vsix` in the parent directory. Install it from the Extensions view with **Install from VSIX...**, or publish that file to the Marketplace.
 
 `npm run compile` writes `out/`. The tests cover keyword splitting, ordered and unordered line matches, literal versus regex highlights, and offset-to-position mapping. They do not launch VS Code.
 

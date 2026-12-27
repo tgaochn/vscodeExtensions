@@ -2,6 +2,12 @@
 
 This file lists the versions of **this fork** only. The history of the upstream Project Manager 13.x and earlier is kept in [`CHANGELOG.original.md`](https://github.com/tgaochn/vscodeExtensions/blob/master/m0m0-33-project-manager/code/CHANGELOG.original.md).
 
+## [0.1.1] - 2026-12-26
+
+### Changed
+
+- The side bar no longer shows the **Git** view (including its empty welcome panel) or the **Help and Feedback** view. Favorites stays; SVN, Mercurial, VS Code and Any still appear only when projects are detected.
+
 ## [0.1.0] - 2026-10-03
 
 First release, based on upstream [Project Manager](https://github.com/alefragnani/vscode-project-manager) v13.1.1.

@@ -23,7 +23,6 @@ export class Providers {
 
     private storageTreeView: vscode.TreeView<ProjectNode | TagNode>;
     private vscodeTreeView: vscode.TreeView<ProjectNode>;
-    private gitTreeView: vscode.TreeView<ProjectNode>;
     private mercurialTreeView: vscode.TreeView<ProjectNode>;
     private svnTreeView: vscode.TreeView<ProjectNode>;
     private anyTreeView: vscode.TreeView<ProjectNode>;
@@ -48,10 +47,6 @@ export class Providers {
         });
         this.vscodeTreeView = vscode.window.createTreeView("projectsExplorerVSCode", {
             treeDataProvider: this.vscodeProvider,
-            showCollapseAll: false
-        });
-        this.gitTreeView = vscode.window.createTreeView("projectsExplorerGit", {
-            treeDataProvider: this.gitProvider,
             showCollapseAll: false
         });
         this.mercurialTreeView = vscode.window.createTreeView("projectsExplorerMercurial", {
@@ -142,7 +137,6 @@ export class Providers {
     public updateTreeViewDetails() {
         this.updateTreeViewStorage();
         this.vscodeTreeView.title = `VSCode (${this.locators.vscLocator.getProjectList().length})`;
-        this.gitTreeView.title = `Git (${this.locators.gitLocator.getProjectList().length})`;
         this.mercurialTreeView.title = `Mercurial (${this.locators.mercurialLocator.getProjectList().length})`;
         this.svnTreeView.title = `SVN (${this.locators.svnLocator.getProjectList().length})`;
         this.anyTreeView.title = `Any (${this.locators.anyLocator.getProjectList().length})`;
