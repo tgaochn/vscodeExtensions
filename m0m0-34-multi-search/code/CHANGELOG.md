@@ -5,6 +5,12 @@ This file lists the versions of **this extension** only. The upstream extensions
 - [search multiple texts](https://gitlab.com/mayonnaize_group/vscode_extensions/vscode-multi-search) (`mayonnaize.multiple-search`) v0.4.0
 - [Search](https://github.com/usernamehw/vscode-search) (`usernamehw.search`) v0.0.1
 
+## [0.1.2] - 2026-12-26
+
+### Changed
+
+- Added a marketplace icon: **m0m0** over **34**, on the same coral rounded square as the other m0m0 extensions. The activity-bar icons are unchanged.
+
 ## [0.1.1] - 2026-12-26
 
 The version is `0.1.1`, so an already installed copy can be updated. View names stay Multiple Highlighted Words and Multiple Keyword Line Match.

@@ -2,7 +2,7 @@
   "name": "m0m0-34-multi-search",
   "displayName": "m0m0-34-multi-search",
   "description": "Two side bar searches: highlight several words at once, and list lines that match a set of keywords. By m0m0.",
-	"version": "0.1.1",
+	"version": "0.1.2",
   "publisher": "m0m0",
   "license": "MIT",
   "engines": {
@@ -29,6 +29,7 @@
   "bugs": {
     "url": "https://github.com/tgaochn/vscodeExtensions/issues"
   },
+  "icon": "images/icon.png",
   "activationEvents": [
     "onView:m0m0-34.highlight",
     "onView:m0m0-34.lineMatch",
@@ -97,7 +98,7 @@
     "watch": "tsc -watch -p ./",
     "test": "npm run compile && node --test \"out/test/**/*.js\"",
     "vscode:prepublish": "npm run compile",
-		"package": "npm run vscode:prepublish && npx @vscode/vsce package --out ../m0m0-34-multi-search-0.1.1.vsix"
+		"package": "npm run vscode:prepublish && npx @vscode/vsce package --out ../m0m0-34-multi-search-0.1.2.vsix"
   },
   "devDependencies": {
     "@types/node": "^20.17.10",

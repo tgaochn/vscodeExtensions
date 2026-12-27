@@ -2,6 +2,12 @@
 
 This file lists the versions of **this fork** only. The history of the upstream Project Manager 13.x and earlier is kept in [`CHANGELOG.original.md`](https://github.com/tgaochn/vscodeExtensions/blob/master/m0m0-33-project-manager/code/CHANGELOG.original.md).
 
+## [0.1.2] - 2026-12-26
+
+### Changed
+
+- The marketplace icon is now the m0m0 badge: **m0m0** over **33**, on the same coral rounded square as the other m0m0 extensions. The previous icon was the GF33 badge.
+
 ## [0.1.1] - 2026-12-26
 
 ### Changed

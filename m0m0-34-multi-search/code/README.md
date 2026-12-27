@@ -67,7 +67,7 @@ The line command's pattern is a chain of lookaheads from `^` to `$`, so Find in 
 
 - `name` / `displayName`: `m0m0-34-multi-search`
 - `publisher`: `m0m0`
-- `version`: `0.1.1`. This extension's versions are not the upstream `0.4.0` or `0.0.1`.
+- `version`: `0.1.2`. This extension's versions are not the upstream `0.4.0` or `0.0.1`.
 - `homepage`, `repository`, and `bugs` point at this repository.
 - View ids, command ids, and the activity-bar containers are new (`m0m0-34.highlight`, `m0m0-34.lineMatch`). They do not collide with `MultipleSearch.search` or `search.lineHasAllWords`. The built-in Search side bar is not an extension view container, so these views are not registered there.
 - `Ctrl+Alt+F` is the same key upstream multiple-search uses. If that extension is still installed, the two bindings conflict. `Ctrl+Alt+Shift+F` focuses Multiple Keyword Line Match.
@@ -98,7 +98,7 @@ npm test                       # typecheck, then the unit tests
 npm run package                # production compile, then the vsix
 ```
 
-`npm run package` writes `m0m0-34-multi-search-0.1.1.vsix` in the parent directory. Install it from the Extensions view with **Install from VSIX...**, or publish that file to the Marketplace.
+`npm run package` writes `m0m0-34-multi-search-0.1.2.vsix` in the parent directory. Install it from the Extensions view with **Install from VSIX...**, or publish that file to the Marketplace.
 
 `npm run compile` writes `out/`. The tests cover keyword splitting, ordered and unordered line matches, literal versus regex highlights, and offset-to-position mapping. They do not launch VS Code.
 

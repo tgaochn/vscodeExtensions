@@ -1,0 +1,197 @@
+{
+  "name": "m0m0-35-folding",
+  "displayName": "m0m0-35-folding",
+  "description": "Richer folding for source files and for code inside Markdown fences, including Python. By m0m0.",
+  "version": "0.1.0",
+  "publisher": "m0m0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.78.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "folding",
+    "fold",
+    "markdown",
+    "python",
+    "m0m0"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "icon": "images/icon.png",
+  "homepage": "https://github.com/tgaochn/vscodeExtensions/tree/master/m0m0-35-folding/code",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tgaochn/vscodeExtensions/tree/master/m0m0-35-folding/code"
+  },
+  "bugs": {
+    "url": "https://github.com/tgaochn/vscodeExtensions/issues"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "m0m0-35.createZenFoldsAroundSelection",
+        "title": "m0m0-35: Create Zen Folds Around Selection"
+      },
+      {
+        "command": "m0m0-35.clearZenFolds",
+        "title": "m0m0-35: Clear Zen Folds"
+      }
+    ],
+    "configuration": {
+      "title": "m0m0-35-folding",
+      "properties": {
+        "m0m0-35.foldClosingBrackets": {
+          "order": 1,
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Include closing brackets like `}` and `]` in the folding range."
+        },
+        "m0m0-35.foldClosingTags": {
+          "order": 2,
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Include closing tags like `</div>` in the folding range."
+        },
+        "m0m0-35.showFoldedBodyLinesCount": {
+          "order": 3,
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Shows the number of lines folded, excluding the closing bracket line."
+        },
+        "m0m0-35.showFoldedBrackets": {
+          "order": 4,
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Shows brackets like `{` and `}` in the collapsed text."
+        },
+        "m0m0-35.showFunctionParameters": {
+          "order": 5,
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Shows function parameters in the collapsed text when the parameter list spans multiple lines."
+        },
+        "m0m0-35.chainFoldingRanges": {
+          "order": 6,
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "When a range is folded, also fold ranges that start on the line where that range ends."
+        },
+        "m0m0-35.showOnlyRegionsDescriptions": {
+          "order": 7,
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Shows only the region description in the collapsed text."
+        },
+        "m0m0-35.showObjectPreviews": {
+          "order": 8,
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Shows the first property of a folded object literal."
+        },
+        "m0m0-35.excludedLanguages": {
+          "order": 9,
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "markdownDescription": "Language ids that should keep VS Code's own folding."
+        },
+        "m0m0-35.markdownCodeBlockLanguages": {
+          "order": 10,
+          "type": "array",
+          "default": [
+            "json",
+            "jsonc",
+            "javascript",
+            "javascriptreact",
+            "js",
+            "jsx",
+            "typescript",
+            "typescriptreact",
+            "ts",
+            "tsx",
+            "mjs",
+            "cjs",
+            "css",
+            "scss",
+            "less",
+            "yaml",
+            "yml",
+            "html",
+            "xml",
+            "xhtml",
+            "svg",
+            "vue",
+            "svelte",
+            "python",
+            "py",
+            "python3",
+            "py3",
+            "md",
+            "markdown",
+            "sql",
+            "bash",
+            "sh",
+            "shell",
+            "shellscript",
+            "zsh",
+            "ksh",
+            "c",
+            "cpp",
+            "csharp",
+            "java",
+            "kotlin",
+            "dart",
+            "swift",
+            "go",
+            "php",
+            "rust",
+            "ruby",
+            "perl",
+            "lua",
+            "nim",
+            "sass",
+            "stylus",
+            "odin",
+            "zig",
+            "d",
+            "v",
+            "scala",
+            "groovy",
+            "fsharp"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "markdownDescription": "Fenced languages inside Markdown that get their own folding ranges."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test \"out/test/**/*.js\"",
+    "vscode:prepublish": "npm run compile",
+    "package": "npm run vscode:prepublish && npx @vscode/vsce package --out ../m0m0-35-folding-0.1.0.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/vscode": "^1.78.0",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "@typescript-eslint/typescript-estree": "^5.49.0",
+    "json5": "^2.2.3",
+    "vscode-languageserver-protocol": "^3.17.5"
+  }
+}
