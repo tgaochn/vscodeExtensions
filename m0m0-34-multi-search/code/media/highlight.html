@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src {{cspSource}}; style-src {{cspSource}}; script-src 'nonce-{{nonce}}';">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{{styleResetUri}}" rel="stylesheet">
+    <link href="{{styleVSCodeUri}}" rel="stylesheet">
+    <link href="{{styleMainUri}}" rel="stylesheet">
+    <link href="{{codiconsUri}}" rel="stylesheet">
+    <title>Multiple Highlighted Words</title>
+</head>
+<body>
+    <div class="search-box">
+        <input id="search-input" type="text" spellcheck="false" autocomplete="off" aria-label="Search">
+        <button class="search-setting" id="is-case-sensitive" type="button" title="Match case">
+            <div class="icon"><i class="codicon codicon-case-sensitive"></i></div>
+        </button>
+        <button class="search-setting" id="is-whole-word" type="button" title="Match whole word">
+            <div class="icon"><i class="codicon codicon-whole-word"></i></div>
+        </button>
+        <button class="search-setting" id="is-regex" type="button" title="Use regular expression">
+            <div class="icon"><i class="codicon codicon-regex"></i></div>
+        </button>
+        <button class="search-setting mode-button" id="split-words" type="button">EACH</button>
+        <button class="search-setting mode-button" id="search-scope" type="button">WS</button>
+    </div>
+    <div class="total-result">
+        <button class="executeSearch" type="button" title="Save this highlight">
+            <div class="icon"><i class="codicon codicon-search"></i></div>
+        </button>
+        <button class="clearHist" type="button" title="Clear all highlights">
+            <div class="icon"><i class="codicon codicon-clear-all"></i></div>
+        </button>
+    </div>
+    <div id="search-note" class="search-note"></div>
+    <ul class="color-list"></ul>
+    <script nonce="{{nonce}}" src="{{scriptUri}}"></script>
+</body>
+</html>

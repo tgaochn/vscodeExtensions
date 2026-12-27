@@ -1,0 +1,154 @@
+body {
+    background-color: transparent;
+}
+
+.search-box {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+#search-input {
+    flex: 1 0 100%;
+    box-sizing: border-box;
+}
+
+.search-setting {
+    width: auto;
+    flex: 0 0 auto;
+    color: var(--vscode-button-secondaryForeground);
+    background: var(--vscode-button-secondaryBackground);
+}
+
+.search-setting.pressed {
+    color: var(--vscode-button-foreground);
+    background: var(--vscode-button-background);
+}
+
+.search-setting:hover {
+    background: var(--vscode-button-secondaryHoverBackground);
+}
+
+.search-setting.pressed:hover {
+    background: var(--vscode-button-hoverBackground);
+}
+
+.search-setting:disabled,
+.search-setting:disabled:hover {
+    opacity: 0.35;
+    cursor: default;
+    background: var(--vscode-button-secondaryBackground);
+}
+
+.search-setting.pressed:disabled,
+.search-setting.pressed:disabled:hover {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    opacity: 0.45;
+}
+
+.mode-button {
+    min-width: 46px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.search-note {
+    opacity: 0.8;
+    min-height: 0;
+}
+
+.search-note:empty {
+    display: none;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.result-box {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: 2px;
+}
+
+.result-count {
+    font-size: 1em;
+    color: var(--vscode-input-foreground);
+    display: flex;
+    justify-content: center;
+    min-width: 1.5em;
+    padding: 0 2px;
+}
+
+.move-buttons {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.move-button {
+    color: var(--vscode-foreground);
+    background-color: var(--vscode-input-background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+}
+
+.total-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 6px 0;
+}
+
+.total-result > button {
+    flex: 1 1 0;
+    width: auto;
+}
+
+.color-list {
+    list-style: none;
+    padding: 0;
+}
+
+.color-entry {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 6px;
+    box-sizing: border-box;
+    border: 1px solid var(--vscode-input-border, transparent);
+}
+
+.color-preview {
+    width: 12px;
+    height: 24px;
+    flex: 0 0 12px;
+    border-radius: 2px;
+}
+
+.color-input {
+    display: block;
+    flex: 1 0 calc(100% - 20px);
+    min-width: 0;
+    box-sizing: border-box;
+    color: var(--vscode-input-foreground);
+    background-color: var(--vscode-input-background);
+    border: none;
+    padding: 4px 6px;
+}

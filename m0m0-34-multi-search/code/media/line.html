@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src {{cspSource}}; style-src {{cspSource}}; script-src 'nonce-{{nonce}}';">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{{styleResetUri}}" rel="stylesheet">
+    <link href="{{styleVSCodeUri}}" rel="stylesheet">
+    <link href="{{styleMainUri}}" rel="stylesheet">
+    <link href="{{styleLineUri}}" rel="stylesheet">
+    <link href="{{codiconsUri}}" rel="stylesheet">
+    <title>Multiple Keyword Line Match</title>
+</head>
+<body class="line-view">
+    <div class="search-box">
+        <input id="search-input" type="text" spellcheck="false" autocomplete="off" placeholder="Keywords separated by spaces" aria-label="Keywords separated by spaces">
+        <div class="option-row">
+            <button class="search-setting" id="is-case-sensitive" type="button" title="Match case">
+                <div class="icon"><i class="codicon codicon-case-sensitive"></i></div>
+            </button>
+            <button class="search-setting" id="is-whole-word" type="button" title="Match whole word">
+                <div class="icon"><i class="codicon codicon-whole-word"></i></div>
+            </button>
+            <button class="search-setting mode-button" id="match-mode" type="button">ALL</button>
+            <button class="search-setting mode-button" id="keep-order" type="button">OFF</button>
+            <button class="search-setting mode-button" id="search-scope" type="button">WS</button>
+            <div class="result-box">
+                <span class="result-count" id="current-result-move">0</span>
+                <span>/</span>
+                <span class="result-count" id="current-result-count">0</span>
+                <div class="move-buttons">
+                    <button class="move-button" id="current-next-result" type="button" title="Next matching line">
+                        <div class="icon"><i class="codicon codicon-arrow-down"></i></div>
+                    </button>
+                    <button class="move-button" id="current-prev-result" type="button" title="Previous matching line">
+                        <div class="icon"><i class="codicon codicon-arrow-up"></i></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="total-result">
+        <button class="executeSearch" type="button" title="Search">
+            <div class="icon"><i class="codicon codicon-search"></i></div>
+        </button>
+        <button class="clearHist" type="button" title="Clear">
+            <div class="icon"><i class="codicon codicon-clear-all"></i></div>
+        </button>
+    </div>
+    <ul class="match-list" id="match-list"></ul>
+    <script nonce="{{nonce}}" src="{{scriptUri}}"></script>
+</body>
+</html>

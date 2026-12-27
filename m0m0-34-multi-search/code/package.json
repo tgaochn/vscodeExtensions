@@ -1,0 +1,91 @@
+{
+	"name": "m0m0-34-multi-search",
+	"displayName": "m0m0-34-multi-search",
+	"description": "Two side bar searches: highlight several words at once, and list lines that match a set of keywords. By m0m0.",
+	"version": "0.1.0",
+	"publisher": "m0m0",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.78.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"keywords": [
+		"search",
+		"highlight",
+		"multi-search",
+		"m0m0"
+	],
+	"extensionKind": [
+		"ui",
+		"workspace"
+	],
+	"homepage": "https://github.com/tgaochn/vscodeExtensions/tree/master/m0m0-34-multi-search/code",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/tgaochn/vscodeExtensions/tree/master/m0m0-34-multi-search/code"
+	},
+	"bugs": {
+		"url": "https://github.com/tgaochn/vscodeExtensions/issues"
+	},
+	"activationEvents": [
+		"onView:m0m0-34.highlight",
+		"onView:m0m0-34.lineMatch",
+		"onCommand:m0m0-34.focusHighlight",
+		"onCommand:m0m0-34.focusLineMatch"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"views": {
+			"search": [
+				{
+					"type": "webview",
+					"id": "m0m0-34.highlight",
+					"name": "Highlighted Words",
+					"contextualTitle": "Highlighted Words"
+				},
+				{
+					"type": "webview",
+					"id": "m0m0-34.lineMatch",
+					"name": "Keyword Lines",
+					"contextualTitle": "Keyword Lines"
+				}
+			]
+		},
+		"commands": [
+			{
+				"command": "m0m0-34.focusHighlight",
+				"title": "Multiple Highlighted Words: Focus Search"
+			},
+			{
+				"command": "m0m0-34.focusLineMatch",
+				"title": "Multiple Keyword Line Match: Focus Search"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "m0m0-34.focusHighlight",
+				"key": "ctrl+alt+f",
+				"mac": "cmd+alt+f"
+			},
+			{
+				"command": "m0m0-34.focusLineMatch",
+				"key": "ctrl+alt+shift+f",
+				"mac": "cmd+alt+shift+f"
+			}
+		]
+	},
+	"scripts": {
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"test": "npm run compile && node --test \"out/test/**/*.js\"",
+		"vscode:prepublish": "npm run compile",
+		"package": "npm run vscode:prepublish && npx @vscode/vsce package --out ../m0m0-34-multi-search-0.1.0.vsix"
+	},
+	"devDependencies": {
+		"@types/node": "^20.17.10",
+		"@types/vscode": "^1.78.0",
+		"typescript": "^5.6.3"
+	}
+}
